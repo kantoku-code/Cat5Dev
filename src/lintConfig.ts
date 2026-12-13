@@ -329,6 +329,17 @@ export function writeTomlKey(workspaceRoot: string, section: string, key: string
     fs.writeFileSync(tomlPath, result.join('\n'), 'utf-8');
 }
 
+/**
+ * cat5dev.toml が無ければ雛形（tomlTemplate）で作成して true を返す。既にあれば何もせず false を返す。
+ * writeTomlKey は toml が無いと何もしないため、書き込む前に呼んで保存先を用意する。
+ */
+export function ensureTomlFile(workspaceRoot: string, lang: Language): boolean {
+    const tomlPath = path.join(workspaceRoot, 'cat5dev.toml');
+    if (fs.existsSync(tomlPath)) { return false; }
+    fs.writeFileSync(tomlPath, tomlTemplate(lang), 'utf-8');
+    return true;
+}
+
 /** cat5dev.toml の [project] セクションの指定キーの値（文字列）を書き換える（コメント・他行を保持） */
 export function writeTomlProjectKey(workspaceRoot: string, key: string, value: string): void {
     writeTomlKey(workspaceRoot, 'project', key, `"${value}"`);

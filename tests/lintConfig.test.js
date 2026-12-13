@@ -4,7 +4,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { fixture } = require('./helpers');
 const {
-    readFormatterOptions, readLintOptions, readProjectSettings, tomlTemplate, writeTomlKey, writeTomlProjectKey,
+    ensureTomlFile, readFormatterOptions, readLintOptions, readProjectSettings, tomlTemplate, writeTomlKey, writeTomlProjectKey,
 } = require('../out/lintConfig');
 
 function writeToml(t, content) {
@@ -114,6 +114,21 @@ test('writeTomlProjectKey still writes a quoted string into [project]', t => {
     writeTomlProjectKey(root, 'language', 'en');
     assert.deepEqual(readProjectSettings(root), { targetProject: '', language: 'en' });
     assert.match(readToml(root), /^language = "en"$/m);
+});
+
+test('ensureTomlFile creates the template when cat5dev.toml is missing so the project key can be written', t => {
+    const root = writeToml(t);
+    assert.equal(ensureTomlFile(root, 'en'), true);
+    assert.equal(readToml(root), tomlTemplate('en'));
+    writeTomlProjectKey(root, 'target_project', 'MyProject');
+    assert.deepEqual(readProjectSettings(root), { targetProject: 'MyProject', language: 'en' });
+});
+
+test('ensureTomlFile leaves an existing cat5dev.toml untouched', t => {
+    const content = '[project]\ntarget_project = "Keep"\n';
+    const root = writeToml(t, content);
+    assert.equal(ensureTomlFile(root, 'ja'), false);
+    assert.equal(readToml(root), content);
 });
 
 test('switching the template language and the code page together gives the expected pair', t => {

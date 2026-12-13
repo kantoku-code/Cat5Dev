@@ -3,8 +3,8 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { VbaServer } from './vbaServer';
 import { formatVbaDocument } from './formatter';
-import { t } from './i18n';
-import { readFormatterOptions, readProjectSettings, writeTomlProjectKey } from './lintConfig';
+import { getLanguage, t } from './i18n';
+import { ensureTomlFile, readFormatterOptions, readProjectSettings, writeTomlProjectKey } from './lintConfig';
 import { OperationContext, SyncBusyError, SyncOperationManager } from './syncOperation';
 import { CatiaExecutionError, EXIT, ExecutionOptions, createCatiaRequest, runCatiaRequest } from './catiaExecution';
 import { BRIDGE_PROJECT_NAME, CatiaModuleText, CatiaRequest, CatiaResult, normalizeModuleText, safeFileName, stripBom } from './catiaTypes';
@@ -99,6 +99,8 @@ export class CatiaSync {
         if (!projects.length) { void vscode.window.showInformationMessage(t('info.projectNotFound')); return undefined; }
         const selected = await vscode.window.showQuickPick(projects, { placeHolder: t('select.placeholder') });
         if (selected) {
+            // cat5dev.toml が無いと writeTomlProjectKey は何もしないため、選ばれた時点で雛形から作る
+            if (ensureTomlFile(root, getLanguage())) { this.output.appendLine('[select] created cat5dev.toml'); }
             writeTomlProjectKey(root, 'target_project', selected);
             void vscode.window.showInformationMessage(t('info.projectSelected', selected));
             await vscode.commands.executeCommand('cat5dev.refreshTree');
