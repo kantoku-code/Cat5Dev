@@ -16,7 +16,6 @@ Error details are logged in VSCode's Output panel (**View** → **Output** in th
 ## Nothing is shown in the tree
 
 - **No target project is set.** Select a project with the ⚙️ button.
-- **There is no `cat5dev.toml`.** Without `cat5dev.toml`, the selected project is not saved and the tree stays empty. Run `CATIA: Initialize Project (cat5dev.toml)` from the Command Palette, then select the project with ⚙️ again.
 - **There are no files in `modules/`.** Pull with ☁️↓.
 
 ## Cannot connect to CATIA (Pull / Push / project selection fails)

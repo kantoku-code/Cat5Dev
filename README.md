@@ -69,7 +69,7 @@ Cat5Dev is distributed as a `.vsix` file.
 
 1. Open a working folder in VSCode.
 2. Run **`CATIA: Initialize Project (cat5dev.toml)`** from the Command Palette (`Ctrl+Shift+P`).\
-   This creates the settings file `cat5dev.toml` and a `.gitignore`.
+   This creates the settings file `cat5dev.toml` and a `.gitignore`. (If you skip this step, `cat5dev.toml` is still created when you select a project in step 5, but `.gitignore` is not.)
 3. Start CATIA V5 and open the VBA project you want to sync.\
    **Also open the VBA editor (`Alt+F11`) once.** Pull / Push does not work until the VBA editor has been opened (you may close it afterwards).
 4. Click the **CATIA V5 VBA** icon in the Activity Bar to open the panel.
@@ -99,7 +99,7 @@ Push may also ask **whether to delete modules from CATIA that do not exist in VS
 
 CATIA VBA stores code in the Windows ANSI code page, so characters that this code page cannot represent (emoji, etc.) are replaced with `?` or another character when you Push. The lint rule VBA010 `non_ansi_character` warns you about such characters before you Push (when Lint is enabled).
 
-- The code page used for the check is `ansi_code_page` in `[lint.rules]` of `cat5dev.toml`. The `cat5dev.toml` created by `CATIA: Initialize Project (cat5dev.toml)` contains the value for the display language: Japanese = 932 / English = 1252 (Windows-1252) / Chinese = 936. `0` detects the system ANSI code page automatically.
+- The code page used for the check is `ansi_code_page` in `[lint.rules]` of `cat5dev.toml`. The `cat5dev.toml` that Cat5Dev creates (with `CATIA: Initialize Project (cat5dev.toml)`, or when you select a project with ⚙️ and there is none yet) contains the value for the display language: Japanese = 932 / English = 1252 (Windows-1252) / Chinese = 936. `0` detects the system ANSI code page automatically.
 - When you switch the display language with the 🌐 button (`CATIA: Switch Language`), `ansi_code_page` is rewritten together with `language` to the value for the new language (a value you wrote by hand, or `0`, is overwritten too). Lint runs again right away with the new value.
 - The English value 1252 has not yet been confirmed on an English CATIA installation.
 - `ansi_code_page` is used only for the lint check and does not change how Push / Pull work. It is different from `encoding` in `[project]`, which was removed in 0.7.0.

@@ -23,7 +23,7 @@ Cat5Dev の設定は、主にワークスペースのルートに置く `cat5dev
 
 - `cat5dev.toml` がすでにある場合は、上書きするか確認します。上書きしても `target_project` の値は引き継ぎます。
 - `.gitignore` がすでにある場合は、別途上書きするか確認します。「上書きしない」を選んでも `cat5dev.toml` は作成されます。
-- `cat5dev.toml` が自動で作られることはありません。**対象プロジェクトの保存には `cat5dev.toml` が必要**なので、最初に実行してください。
+- このコマンドを実行していなくても、⚙️ ボタン（`CATIA: Select Target Project`）でプロジェクトを選んだときに `cat5dev.toml` が無ければ、同じ雛形（表示言語に合わせた内容）で作成してから `target_project` を保存します。このときは `.gitignore` は作られず、`cat5dev.toml` をエディタで開くこともありません。
 
 <details>
 <summary>作成される <code>.gitignore</code> の内容</summary>
@@ -171,7 +171,7 @@ breadcrumbs_sort = "name"    # パンくずリストの並び順 position / name
 ### ワークスペース内
 ```
 <ワークスペース>/
-├── cat5dev.toml               設定ファイル（Initialize Project で作成）
+├── cat5dev.toml               設定ファイル（Initialize Project、または ⚙️ でプロジェクトを選んだときに作成）
 ├── .gitignore                 Initialize Project で作成
 ├── .vscode/settings.json      breadcrumbs_sort や、cat5dev.toml が無いときの表示言語を保存
 ├── modules/

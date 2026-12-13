@@ -20,9 +20,7 @@ Cat5Dev transfers modules between a CATIA V5 VBA project and the `modules/` fold
 
 Click the ⚙️ button at the top of the panel (`CATIA: Select Target Project`) to see a list of the VBA projects open in CATIA. The selected name is saved as `target_project` in the `[project]` section of `cat5dev.toml`.
 
-> [!IMPORTANT]
-> Without `cat5dev.toml`, the selected project name is **not saved** (the message "Target VBA project set to …" appears, but the tree stays empty). Run `CATIA: Initialize Project (cat5dev.toml)` from the Command Palette first to create `cat5dev.toml`.
-
+- If there is no `cat5dev.toml`, it is created from the template for the display language when you select a project, and then the name is saved (`.gitignore` is not created).
 - If you run Pull / Push with no target project set, this selection list opens first.
 - Project names are matched case-sensitively.
 

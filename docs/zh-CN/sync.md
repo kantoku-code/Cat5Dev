@@ -20,9 +20,7 @@ Cat5Dev 在 CATIA V5 的 VBA 项目与工作区的 `modules/` 文件夹之间传
 
 单击面板顶部的 ⚙️ 按钮（`CATIA: Select Target Project`），会列出 CATIA 中已打开的 VBA 项目。所选名称会保存到 `cat5dev.toml` 中 `[project]` 部分的 `target_project`。
 
-> [!IMPORTANT]
-> 在没有 `cat5dev.toml` 的情况下，所选的项目名称**不会被保存**（虽然会显示“已将目标 VBA 项目设置为 …”，但树视图仍然为空）。请先在命令面板中运行 `CATIA: Initialize Project (cat5dev.toml)` 创建 `cat5dev.toml`。
-
+- 如果没有 `cat5dev.toml`，会在选择项目时用与显示语言对应的模板创建它，然后保存（不会创建 `.gitignore`）。
 - 如果在未设置目标项目的情况下执行 Pull / Push，会先打开此选择界面。
 - 项目名称的匹配区分大小写。
 

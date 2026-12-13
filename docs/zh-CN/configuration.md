@@ -23,7 +23,7 @@ Cat5Dev 的配置主要写在放置于工作区根目录的 `cat5dev.toml` 中�
 
 - 如果 `cat5dev.toml` 已存在，会确认是否覆盖。即使覆盖，`target_project` 的值也会被保留。
 - 如果 `.gitignore` 已存在，会另外确认是否覆盖。即使选择不覆盖，`cat5dev.toml` 也会被创建。
-- `cat5dev.toml` 不会被自动创建。**保存目标项目需要 `cat5dev.toml`**，因此请首先运行此命令。
+- 即使没有运行此命令，通过 ⚙️ 按钮（`CATIA: Select Target Project`）选择项目时，如果没有 `cat5dev.toml`，也会先用相同的模板（与显示语言对应的内容）创建它，然后保存 `target_project`。此时不会创建 `.gitignore`，也不会在编辑器中打开 `cat5dev.toml`。
 
 <details>
 <summary>生成的 <code>.gitignore</code> 的内容</summary>
@@ -171,7 +171,7 @@ breadcrumbs_sort = "name"    # 面包屑导航的排序方式 position / name / 
 ### 工作区内
 ```
 <工作区>/
-├── cat5dev.toml               配置文件（由 Initialize Project 创建）
+├── cat5dev.toml               配置文件（由 Initialize Project 创建，或在通过 ⚙️ 选择项目时创建）
 ├── .gitignore                 由 Initialize Project 创建
 ├── .vscode/settings.json      保存 breadcrumbs_sort，以及没有 cat5dev.toml 时的显示语言
 ├── modules/

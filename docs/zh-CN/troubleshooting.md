@@ -16,7 +16,6 @@
 ## 树视图中没有显示任何内容
 
 - **尚未设置目标项目。** 请通过 ⚙️ 按钮选择项目。
-- **没有 `cat5dev.toml`。** 没有 `cat5dev.toml` 时，所选的项目不会被保存，树视图会保持为空。请在命令面板中运行 `CATIA: Initialize Project (cat5dev.toml)`，然后再次通过 ⚙️ 选择项目。
 - **`modules/` 中没有文件。** 请通过 ☁️↓ 执行 Pull。
 
 ## 无法连接到 CATIA（Pull / Push / 选择项目失败）

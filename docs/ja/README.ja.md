@@ -69,7 +69,7 @@ Cat5Dev は `.vsix` ファイルで配布しています。
 
 1. VSCode で作業用のフォルダを開きます。
 2. コマンドパレット（`Ctrl+Shift+P`）から **`CATIA: Initialize Project (cat5dev.toml)`** を実行します。\
-   設定ファイル `cat5dev.toml` と `.gitignore` が作成されます。
+   設定ファイル `cat5dev.toml` と `.gitignore` が作成されます（実行しなくても、手順 5 でプロジェクトを選ぶと `cat5dev.toml` は作られます。`.gitignore` は作られません）。
 3. CATIA V5 を起動し、同期したい VBA プロジェクトを開きます。\
    **VBA エディタ（`Alt+F11`）も一度開いてください。** VBA エディタを一度も開いていないと Pull / Push はできません（その後は閉じてもかまいません）。
 4. アクティビティバーの **CATIA V5 VBA** アイコンを押してパネルを開きます。
@@ -99,7 +99,7 @@ VSCode から Push した後は、CATIA の VBA エディタで保存してく�
 
 CATIA の VBA はコードを Windows の ANSI コードページで保持するため、そのコードページで表せない文字（絵文字など）は Push すると `?` などの別の文字に置き換わります。Lint ルール VBA010 `non_ansi_character` は、そのような文字を Push の前に警告します（Lint を有効にしている場合）。
 
-- 判定に使うコードページは、`cat5dev.toml` の `[lint.rules]` の `ansi_code_page` です。`CATIA: Initialize Project (cat5dev.toml)` で作る `cat5dev.toml` には、表示言語に合わせた値（日本語 = 932 / 英語 = 1252（Windows-1252）/ 中国語 = 936）が書かれます。`0` にするとシステムの ANSI コードページを自動で検出します。
+- 判定に使うコードページは、`cat5dev.toml` の `[lint.rules]` の `ansi_code_page` です。Cat5Dev が作る `cat5dev.toml`（`CATIA: Initialize Project (cat5dev.toml)`、または ⚙️ でプロジェクトを選んだときに無ければ作成）には、表示言語に合わせた値（日本語 = 932 / 英語 = 1252（Windows-1252）/ 中国語 = 936）が書かれます。`0` にするとシステムの ANSI コードページを自動で検出します。
 - 🌐 ボタン（`CATIA: Switch Language`）で表示言語を切り替えると、`language` と一緒に `ansi_code_page` も切り替えた言語の値に書き換わります（手で書いた値や `0` も上書きされます）。切り替えるとすぐに Lint し直して反映されます。
 - 英語の 1252 は、英語版 CATIA の実機ではまだ確かめていません。
 - `ansi_code_page` は Lint の判定だけに使う設定で、Push / Pull の動作には影響しません。0.7.0 で廃止された `[project]` の `encoding` とは別物です。

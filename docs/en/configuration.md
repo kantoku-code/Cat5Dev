@@ -23,7 +23,7 @@ Run **`CATIA: Initialize Project (cat5dev.toml)`** from the Command Palette (`Ct
 
 - If `cat5dev.toml` already exists, you are asked whether to overwrite it. The `target_project` value is kept even if you overwrite.
 - If `.gitignore` already exists, you are asked separately whether to overwrite it. `cat5dev.toml` is created even if you choose not to overwrite `.gitignore`.
-- `cat5dev.toml` is never created automatically. **Saving the target project requires `cat5dev.toml`**, so run this command first.
+- Even if you have not run this command, when you select a project with the ⚙️ button (`CATIA: Select Target Project`) and there is no `cat5dev.toml`, it is created from the same template (for the display language) before `target_project` is saved. In that case `.gitignore` is not created, and `cat5dev.toml` is not opened in the editor.
 
 <details>
 <summary>Contents of the generated <code>.gitignore</code></summary>
@@ -171,7 +171,7 @@ Restart VSCode after changing environment variables.
 ### In the workspace
 ```
 <workspace>/
-├── cat5dev.toml               Settings file (created by Initialize Project)
+├── cat5dev.toml               Settings file (created by Initialize Project, or when a project is selected with ⚙️)
 ├── .gitignore                 Created by Initialize Project
 ├── .vscode/settings.json      Stores breadcrumbs_sort, and the display language when there is no cat5dev.toml
 ├── modules/

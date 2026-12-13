@@ -20,9 +20,7 @@ Cat5Dev は CATIA V5 の VBA プロジェクトと、ワークスペースの `m
 
 パネル上部の ⚙️ ボタン（`CATIA: Select Target Project`）を押すと、CATIA で開いている VBA プロジェクトの一覧が表示されます。選んだ名前は `cat5dev.toml` の `[project]` セクションの `target_project` に保存されます。
 
-> [!IMPORTANT]
-> `cat5dev.toml` が無い状態では、選んだプロジェクト名は**保存されません**（「設定しました」と表示されますが、ツリーは空のままです）。先にコマンドパレットから `CATIA: Initialize Project (cat5dev.toml)` を実行して `cat5dev.toml` を作成してください。
-
+- `cat5dev.toml` が無いときは、選んだ時点で表示言語に合わせた雛形から作成してから保存します（`.gitignore` は作られません）。
 - 対象プロジェクトが未設定のまま Pull / Push を実行すると、先にこの選択画面が開きます。
 - プロジェクト名は大文字と小文字を区別して照合します。
 
